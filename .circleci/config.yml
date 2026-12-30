@@ -1,20 +1,24 @@
 version: 2.1
-jobs:
-  bob:
+
+executors:
+  docker-executor:
     docker:
       - image: circleci/ruby:2.4.1
+
+jobs:
+  bob:
+    executor: docker-executor
     steps:
       - checkout
       - run: echo "A frist hello"
   sally:
-    docker:
-      - image: circleci/ruby:2.4.1
+    executor: docker-executor
     steps:
       - checkout
       - run: echo "Double trouble"
-  workflows:
-    version: 2
-    bob_sally:
-      jobs:
-        - bob
-        - sally
+
+workflows:
+  bob_sally:
+    jobs:
+      - bob
+      - sally
